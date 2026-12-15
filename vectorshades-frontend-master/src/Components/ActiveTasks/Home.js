@@ -3,7 +3,7 @@ import { Avatar, AvatarGroup } from '@mui/material'
 import styles from '../../../styles/ActiveTasks.module.css'
 import ProfileImage from '../ProfileImage/Image'
 import { useRouter } from 'next/router'
-import projectSections from '../../Constants/projectSections'
+import projectSections, { getSectionLabel } from '../../Constants/projectSections'
 import { useContext, useState } from 'react'
 import { ParentStore } from '../../../pages/_app'
 import CreateTaskPopup from '../Popups/Project/CreateTaskPopup'
@@ -147,7 +147,7 @@ const Home = ({ currentUserTasks, taskAnalytics, dashboardData, data }) => {
                 return (
                   <div className={styles.third_box_progress_bar_main} >
                     <div>
-                      <span>{section}</span>
+                      <span>{getSectionLabel(section)}</span>
                       <span>{filtered.length > 0 ? `${filtered[0].totalCompletedHours.toFixed(2)}Hr/${filtered[0].totalAllocatedHours}Hrs` : `0/0`}</span>
                     </div>
                     <div className={styles.progress_bar}  >

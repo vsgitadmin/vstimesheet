@@ -7,6 +7,7 @@ import SelectUserInput from '../../../../src/Components/SelectUserInput/index';
 import RebarJobCustomizer from '../../../../src/Components/RebarJobCustomizer';
 import { useRebarClients } from '../../../../src/Constants/rebarClients'
 import RebarTools from '../../../../src/Constants/rebarTools'
+import MultiCheckSelect from '../../../../src/Components/Inputs/MultiCheckSelect'
 
 function Add() {
   const [body] = useState({})
@@ -98,17 +99,11 @@ function Add() {
             </div>
             <div className='add_reabar_job_input_group' >
               <label htmlFor="job_date">Software</label><br />
-              <select multiple onChange={(e) => {
-                const selected = Array.from(e.target.selectedOptions).map(option => option.value);
-                body.software = selected.join(',');
-              }}>
-                <option hidden>Select Tool</option>
-                {RebarTools.map((type) => (
-                  <option key={type} value={type}>
-                    {type}
-                  </option>
-                ))}
-              </select>
+              <MultiCheckSelect
+                options={RebarTools}
+                placeholder='Select Tool'
+                onChange={(value) => body.software = value}
+              />
             </div>
             <div className='add_reabar_job_input_group' >
               <label htmlFor="job_date">Per Ton</label><br />

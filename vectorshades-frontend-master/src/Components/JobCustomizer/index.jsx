@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect, useRef } from 'react'
 import AddPoints from './AddPoints/index'
 import DisplayPoints from './displayPoints/displayPoints';
 import { general } from "../../Helpers/Extractor/Extractor"
@@ -6,12 +6,15 @@ import nextId from "react-id-generator";
 import { toast } from 'react-toastify';
 import styles from './JobCustomizer.module.css'
 
-function JobCustomizer({ setJobs, defaultData, setTotal }) {
+function JobCustomizer({ setJobs, defaultData, setTotal, onSave, saveRef }) {
   const [items, setitems] = useState([]);
   const [parentTotal, setparentTotal] = useState({});
   const { sumOfArrayObjects, substractTwoObjects, sumTwoObjects } = general;
   const [saveTable, setsaveTable] = useState(false);
   const [Loading, setLoading] = useState(false);
+  const [pendingSave, setPendingSave] = useState(false);
+  const pendingCommit = useRef(null);
+  const registerCommit = (fn) => { pendingCommit.current = fn };
 
   useEffect(() => {
     if (items.length > 0 && Loading) {
@@ -31,6 +34,19 @@ function JobCustomizer({ setJobs, defaultData, setTotal }) {
     }
     setJobs(items);
   }, [items])
+
+  // Runs after the items effect above, so the parent already has the latest rows/totals
+  useEffect(() => {
+    if (!pendingSave) return
+    setPendingSave(false)
+    onSave && onSave()
+  }, [pendingSave, items])
+
+  // Page calls saveRef.current() to add any open row and then save
+  if (saveRef) saveRef.current = () => {
+    if (pendingCommit.current) pendingCommit.current()
+    setPendingSave(true)
+  }
 
   const countParentTotal = () => {
     let sum;
@@ -148,7 +164,7 @@ function JobCustomizer({ setJobs, defaultData, setTotal }) {
           <tbody>
             {items.length === 0 && <tr className={styles.emptyRow}><td colSpan={9}>No breakdown items added yet</td></tr>}
             {itemMaper}
-            <AddPoints currentItems={items} setTotalBreakPoints={(data) => addTotalBreakPoints(data, true)} length={items.length} addNewPoint={addNewPoint} />
+            <AddPoints currentItems={items} registerCommit={registerCommit} setTotalBreakPoints={(data) => addTotalBreakPoints(data, true)} length={items.length} addNewPoint={addNewPoint} />
             {items.length > 0 &&
               <tr className={styles.totalRow}>
                 <th>

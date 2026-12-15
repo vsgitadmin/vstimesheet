@@ -29,6 +29,9 @@ function RebarAwardedDisplayTable({ data, enableEditPopup, navId, hideEdit }) {
                             Client Name
                         </th>
                         <th>
+                            Project No
+                        </th>
+                        <th>
                             Project Name
                         </th>
                         <th>
@@ -102,6 +105,11 @@ function RebarAwardedDisplayTable({ data, enableEditPopup, navId, hideEdit }) {
                                 <td>
                                     <Blockspan>
                                         <Blockspan className='tb-md-title'>{jobData.client}</Blockspan>
+                                    </Blockspan>
+                                </td>
+                                <td>
+                                    <Blockspan>
+                                        <Blockspan className='tb-md-title'>{data.jobNumber}</Blockspan>
                                     </Blockspan>
                                 </td>
                                 <td>

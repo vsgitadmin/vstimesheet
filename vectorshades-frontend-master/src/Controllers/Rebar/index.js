@@ -45,6 +45,13 @@ const awardJobController = async (data) => {
     } catch (err) { throw err }
 }
 
+const getNextJobNumberController = async (date) => {
+    try {
+        const response = await instance.get(`${rebarJob.nextJobNumber}${date ? `?date=${encodeURIComponent(date)}` : ''}`)
+        return response
+    } catch (err) { throw err }
+}
+
 const deleteJobController = async (data) => {
     try {
         const response = await instance.delete(`${rebarJob.deletejob}?id=${data}`)
@@ -173,4 +180,4 @@ const deleteRebarChangeOrder = async (query) => {
 }
 
 
-module.exports = { getRebarChangeOrder,createRebarChangeOrder,updateRebarChangeOrder,deleteRebarChangeOrder,awardJobController, getMonthlyDashboardJobAnalyticsController, getAllPendingjobsController, getAllAwardedJobs, deleteJobController, updateAwardedJobController, getAllDashboardJobsController, updateDashboardJobsController, getAlljobsController, generateReportJobsController, getTotalNumberOfJobsController, getJobDashboardController, getMonthlyJobAnalyticsController, getTotalNumberOfJAwardedJobsController, filterAwardedJobsController, filterDashboardJobsController, filterJobsController, getSalesPerfomanceController, getAllRebarJobsController, getRebarJobDetails }
+module.exports = { getNextJobNumberController, getRebarChangeOrder,createRebarChangeOrder,updateRebarChangeOrder,deleteRebarChangeOrder,awardJobController, getMonthlyDashboardJobAnalyticsController, getAllPendingjobsController, getAllAwardedJobs, deleteJobController, updateAwardedJobController, getAllDashboardJobsController, updateDashboardJobsController, getAlljobsController, generateReportJobsController, getTotalNumberOfJobsController, getJobDashboardController, getMonthlyJobAnalyticsController, getTotalNumberOfJAwardedJobsController, filterAwardedJobsController, filterDashboardJobsController, filterJobsController, getSalesPerfomanceController, getAllRebarJobsController, getRebarJobDetails }

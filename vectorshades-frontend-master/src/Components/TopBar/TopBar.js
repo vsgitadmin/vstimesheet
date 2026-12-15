@@ -1,7 +1,7 @@
 import { HandymanOutlined, Logout, Notifications, Person2Outlined } from '@mui/icons-material'
 import { useContext, useState, useEffect, useRef } from 'react';
 import { ParentStore } from '../../../pages/_app';
-import { Badge, Tooltip } from '@mui/material'
+import { Badge, CircularProgress, Tooltip } from '@mui/material'
 import { toast } from 'react-toastify';
 import { useRouter } from 'next/router';
 import { getUserNotifications } from '../../Controllers/Communication/index'
@@ -30,6 +30,7 @@ const TopBar = ({ openSettings }) => {
   const [logoutBlockedPopup, setLogoutBlockedPopup] = useState(false);
   const [logoutBlockedTasks, setLogoutBlockedTasks] = useState([]);
   const [logoutChecking, setLogoutChecking] = useState(false);
+  const [loggingOut, setLoggingOut] = useState(false);
 
   useEffect(() => {
     if (typeof window !== 'undefined' && 'Notification' in window) {
@@ -168,22 +169,27 @@ const TopBar = ({ openSettings }) => {
     };
   }, []);
 
-  const completeLogout = () => {
-    toast.success('Logging out of the account');
+  const completeLogout = async () => {
+    // Cover the dashboard immediately so it never renders with half-cleared
+    // user data ("undefined undefined") while the login page loads.
+    setLoggingOut(true);
     sessionStorage.removeItem('cache');
     setLogoutBlockedPopup(false);
     setLogoutBlockedTasks([]);
-    setTimeout(() => {
-      router.push('/auth/login');
+    try {
+      await router.push('/auth/login');
+    } finally {
+      // Clear user state only after the login page has replaced the dashboard.
       setParentState(null);
-    }, 1000);
+    }
   };
 
   const logOutFunction = async () => {
+    if (logoutChecking || loggingOut) return;
     try {
       setLogoutChecking(true);
       await performEmployeeLogoutController();
-      completeLogout();
+      await completeLogout();
     } catch (err) {
       if (err?.blocked) {
         setLogoutBlockedTasks(err.inProgressTasks || []);
@@ -200,7 +206,7 @@ const TopBar = ({ openSettings }) => {
     try {
       setLogoutChecking(true);
       await performEmployeeLogoutController();
-      completeLogout();
+      await completeLogout();
     } catch (err) {
       if (err?.blocked) {
         setLogoutBlockedTasks(err.inProgressTasks || []);
@@ -249,6 +255,21 @@ const TopBar = ({ openSettings }) => {
 
   return (
     <>
+      {loggingOut && (
+        <div
+          role="status"
+          aria-live="polite"
+          style={{
+            position: 'fixed', inset: 0, zIndex: 99999,
+            background: '#f4f4f4',
+            display: 'flex', flexDirection: 'column',
+            alignItems: 'center', justifyContent: 'center', gap: '16px',
+          }}
+        >
+          <CircularProgress size={40} style={{ color: '#e64848' }} />
+          <span style={{ fontWeight: 600, color: '#333' }}>Logging out…</span>
+        </div>
+      )}
       <LogoutInProgressTasksPopup
         open={logoutBlockedPopup}
         onClose={() => setLogoutBlockedPopup(false)}

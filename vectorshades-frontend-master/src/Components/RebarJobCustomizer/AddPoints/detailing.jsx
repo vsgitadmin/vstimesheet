@@ -7,7 +7,7 @@ import { general } from "../../../Helpers/index"
 import nextId from "react-id-generator";
 import rebarScopes from '../../../Constants/rebarScopes';
 
-function AddPointsDetailing({ addNewPoint, length, setTotalBreakPoints, currentItems }) {
+function AddPointsDetailing({ addNewPoint, length, setTotalBreakPoints, currentItems, registerCommit }) {
     const [create, setcreate] = useState(false)
     const { modifyObjectKeys } = general
     const [objectValue, setobjectValue] = useState({ cost: 16 });
@@ -113,6 +113,12 @@ function AddPointsDetailing({ addNewPoint, length, setTotalBreakPoints, currentI
         addNewPoint(newObj);
         setcreate(false);
     }
+
+    // Let the parent Save button add this row if it is open but not ticked yet
+    useEffect(() => {
+        registerCommit && registerCommit(create ? addNewPointFunction : null)
+        return () => registerCommit && registerCommit(null)
+    })
 
     return (
         <tr style={{ visibility: !create ? "hidden" : "visible" }} key={create}>

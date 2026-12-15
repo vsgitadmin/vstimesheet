@@ -48,6 +48,16 @@ const generateReportJobsController = async (query) => {
     }
 }
 
+const getNextJobNumberController = async (date, location) => {
+    try {
+        const params = new URLSearchParams()
+        if (date) params.append('date', date)
+        if (location) params.append('location', location)
+        const response = await instance.get(`${job.nextJobNumber}?${params.toString()}`)
+        return response
+    } catch (err) { throw err }
+}
+
 const awardJobController = async (data) => {
     try {
         const response = await instance.post(job.awardJob, data)
@@ -261,6 +271,7 @@ const generateSubmissionReport = async (query) => {
 }
 
 module.exports = {
+    getNextJobNumberController,
     awardJobController,
     getMonthlyDashboardJobAnalyticsController,
     getAllPendingjobsController,

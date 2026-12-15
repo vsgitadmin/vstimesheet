@@ -9,6 +9,7 @@ import rebarTasks from '../../../Constants/rebarTasks';
 import steelActivities from '../../../Constants/steelActivitys';
 import SelectUserInput from '../../../Components/SelectUserInput/index'
 import steelConditions from '../../../Constants/steelCondition';
+import { getSectionLabel } from '../../../Constants/projectSections';
 
 const CreateTaskPopup = ({
   projectId,
@@ -155,7 +156,7 @@ const CreateTaskPopup = ({
                 }}
               >
                 {sections.map((s) => (
-                  <option key={s} value={s}>{s}</option>
+                  <option key={s} value={s}>{getSectionLabel(s)}</option>
                 ))}
               </select>
             </div>

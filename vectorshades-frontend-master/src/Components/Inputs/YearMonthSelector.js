@@ -18,8 +18,9 @@ const YearMonthSelector = ({ handleYearChange, handleMonthChange , year , month 
     { value: 12, label: 'December'  },
   ];
 
-  const [selectedYear, setSelectedYear] = useState('');
-  const [selectedMonth, setSelectedMonth] = useState('');
+  // controlled selects: initial value comes from props (previously passed as defaultValue, which React rejects alongside value)
+  const [selectedYear, setSelectedYear] = useState(year ?? '');
+  const [selectedMonth, setSelectedMonth] = useState(month ?? '');
 
   const onYearChange = e => {
     const y = e.target.value;
@@ -38,7 +39,6 @@ const YearMonthSelector = ({ handleYearChange, handleMonthChange , year , month 
       <select
         value={selectedYear}
         className="year_select_dropdown"
-        defaultValue={year}
         onChange={onYearChange}
       >
         <option value="" disabled>Select Year</option>
@@ -53,7 +53,6 @@ const YearMonthSelector = ({ handleYearChange, handleMonthChange , year , month 
         value={selectedMonth}
         className="year_select_dropdown"
         onChange={onMonthChange}
-        defaultValue={month}
       >
         <option value="" disabled>Select Month</option>
         {months.map(({ value, label }) => (

@@ -7,8 +7,10 @@ const designations =
         'Asst. Team Leader',
         'Delivery Manager',
         'Detailer',
+        'Detailing Manager',
         'Developer',
         'Finance executive',
+        'General Manager',
         'HR & Admin Executive',
         'HR Manager',
         'IT Administrator',
@@ -36,6 +38,7 @@ const designations =
         'Trainee Detailer',
         'UI',
         'UX',
+        'Vice President',
         'developer'
     ]
 

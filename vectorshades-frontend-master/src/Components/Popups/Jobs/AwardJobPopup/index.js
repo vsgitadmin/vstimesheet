@@ -1,9 +1,10 @@
 import { Close } from '@mui/icons-material';
 import { FormControl, MenuItem, Select, Modal, Avatar } from '@mui/material';
-import React, { useState , useEffect } from 'react'
+import React, { useState , useEffect, useRef } from 'react'
 import OutsideClickHandler from 'react-outside-click-handler';
 import { toast } from 'react-toastify';
 import { selectEmployeesController } from '../../../../Controllers/Filters/index'
+import { getNextJobNumberController } from '../../../../Controllers/Jobs/index'
 import ProfileImage from '../../../ProfileImage/Image'
 
 function AwardJobPopup({ closePopup, setData }) {
@@ -15,6 +16,20 @@ function AwardJobPopup({ closePopup, setData }) {
     const [Users, setUsers] = useState([])
     const [isUserSelected, setIsUserSelected] = useState(false)
     const [formulaTested, setformulaTested] = useState(false)
+    const [jobNumber, setJobNumber] = useState('')
+    const jobNumberEdited = useRef(false)
+
+    // Suggest the next YY-<CH|KO><NNN> number once a location is picked; stop once the user types their own
+    const suggestJobNumber = () => {
+        if (!awardDetail.location || jobNumberEdited.current) return
+        getNextJobNumberController(awardDetail.date, awardDetail.location).then((res) => {
+            const next = res?.data?.response?.jobNumber
+            if (next && !jobNumberEdited.current) {
+                setJobNumber(next)
+                awardDetail.jobNumber = next
+            }
+        }).catch(() => { })
+    }
 
     // useEffect(() => {
     //   if(isDropDownOpen){
@@ -115,8 +130,8 @@ function AwardJobPopup({ closePopup, setData }) {
                 <div className='award_popup award_popup_container' >
                     <div>
                         <h1>Award Job</h1>
-                        <input required type="date" onChange={(e) => awardDetail.date = e.target.value} /><br />
-                        <select required onChange={(e) => awardDetail.location = e.target.value}>
+                        <input required type="date" onChange={(e) => { awardDetail.date = e.target.value; suggestJobNumber() }} /><br />
+                        <select required onChange={(e) => { awardDetail.location = e.target.value; suggestJobNumber() }}>
                             <option hidden value="">Location</option>
                             <option value="Kochi">Kochi</option>
                             <option value="Chennai">Chennai</option>
@@ -150,7 +165,12 @@ function AwardJobPopup({ closePopup, setData }) {
                             </div>
                         </OutsideClickHandler>
 
-                        <input required placeholder='Job NO' type={'text'} onChange={(e) => awardDetail.jobNumber = e.target.value} /><br />
+                        <label>Job No</label>
+                        <input required placeholder='Job NO' type={'text'} value={jobNumber} title='Auto-filled after choosing Location (YY-CH/KO + NNN). You can type your own.' onChange={(e) => {
+                            jobNumberEdited.current = e.target.value !== ''
+                            setJobNumber(e.target.value)
+                            awardDetail.jobNumber = e.target.value
+                        }} /><br />
                         <textarea placeholder='Notes' required onChange={(e) => awardDetail.notes = e.target.value} /><br />
                     </div>
                     <div>

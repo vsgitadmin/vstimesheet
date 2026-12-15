@@ -881,6 +881,18 @@ a {
   text-align: center;
   font-size: 25px;
   border-radius: 8px;
+  /* override .login_input_group input padding (46px/44px) which hid the digit */
+  padding: 0;
+  color: #33343f;
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+/* hide number spinners (up/down arrows) on OTP boxes */
+.pin_container input::-webkit-outer-spin-button,
+.pin_container input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
 }
 
 .pin_container div input:focus {

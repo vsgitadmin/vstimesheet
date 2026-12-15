@@ -1,9 +1,10 @@
 import { useState, useEffect } from "react";
 import styles from "../../../styles/Filters.module.css";
 import departments from "../../Constants/departments";
-import designations from "../../Constants/designation";
+import useDesignations from "../../Hooks/useDesignations";
 
 const EmployeeWorkHoursByDepartment = ({ onChange }) => {
+    const { designations } = useDesignations()
     const [FilterObject, setFilterObject] = useState({
         fromDate: '',
         toDate: '',

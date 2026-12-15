@@ -3,10 +3,11 @@ import { Divider, Slider } from "@mui/material";
 import { useEffect } from "react";
 import { useState } from "react";
 import styles from "../../../styles/Filters.module.css";
-import designations from "../../Constants/designation";
+import useDesignations from "../../Hooks/useDesignations";
 import departments from "../../Constants/departments";
 
 const Filter = ({ setIsFilterOpen, render, onChange, children }) => {
+  const { designations } = useDesignations()
 
   const [value, setValue] = useState([20, 80]);
   const [FilterObject, setFilterObject] = useState({});

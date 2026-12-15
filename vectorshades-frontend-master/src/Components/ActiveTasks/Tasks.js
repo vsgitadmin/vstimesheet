@@ -29,7 +29,7 @@ import Loader from "../Loader/loader";
 import { Avatar, Pagination, Tooltip } from "@mui/material";
 import ProfileImage from "../ProfileImage/Image";
 import { useRouter } from "next/router";
-import projectSections from "../../Constants/projectSections";
+import projectSections, { getSectionLabel } from "../../Constants/projectSections";
 import { ParentStore } from "../../../pages/_app";
 import rebarSections from "../../Constants/rebarSections";
 import { onTaskStatusUpdate } from "../../Utils/taskStatusEvents";
@@ -270,7 +270,7 @@ const Tasks = ({ project, projectDetails, generalOnly }) => {
                   className={index === selectedSection && styles.active_link}
                   onClick={() => setSelectedSection(index)}
                 >
-                  {section}{` (${count})`}
+                  {getSectionLabel(section)}{` (${count})`}
                 </h5>
               );
             })}
@@ -330,7 +330,7 @@ const Tasks = ({ project, projectDetails, generalOnly }) => {
                     <div className={styles.tb_title} >
                       <h4>{data.name}</h4>
                       {sections[selectedSection] === 'All' &&
-                        <div className={styles.section_badge} >{data.section}</div>
+                        <div className={styles.section_badge} >{getSectionLabel(data.section)}</div>
                       }
                       {data.completed === true &&
                         <div className={styles.labels} >Completed</div>

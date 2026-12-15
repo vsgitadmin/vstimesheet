@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect, useRef } from 'react'
 import { general } from "../../Helpers/Extractor/Extractor"
 import nextId from "react-id-generator";
 import { toast } from 'react-toastify';
@@ -11,12 +11,15 @@ import DisplayPointsEstimation from './displayPoints/estimation';
 import DisplayPointsDimensional from './displayPoints/dimensional';
 import TotalMapper from './ConditionalMapper/total';
 
-function RebarJobCustomizer({ setJobs, defaultData, setTotal , type }) {
+function RebarJobCustomizer({ setJobs, defaultData, setTotal , type, onSave }) {
   const [items, setitems] = useState([]);
   const [parentTotal, setparentTotal] = useState({});
   const { sumOfArrayObjects, substractTwoObjects, sumTwoObjects } = general;
   const [saveTable, setsaveTable] = useState(false);
   const [Loading, setLoading] = useState(false);
+  const [pendingSave, setPendingSave] = useState(false);
+  const pendingCommit = useRef(null);
+  const registerCommit = (fn) => { pendingCommit.current = fn };
 
   const rebarKeys = {
     'Detailing': ['estimatedHours', 'estimatedTons', 'tonPH', 'perTon', 'costPH', 'cost', 'bidPrice', 'pricePH', 'bidPercentage'],
@@ -42,6 +45,18 @@ function RebarJobCustomizer({ setJobs, defaultData, setTotal , type }) {
     }
     setJobs(items);
   }, [items])
+
+  // Runs after the items effect above, so the parent already has the latest rows/totals
+  useEffect(() => {
+    if (!pendingSave) return
+    setPendingSave(false)
+    onSave && onSave()
+  }, [pendingSave, items])
+
+  const handleSave = () => {
+    if (pendingCommit.current) pendingCommit.current()
+    setPendingSave(true)
+  }
 
   const countParentTotal = () => {
     let sum;
@@ -112,9 +127,9 @@ function RebarJobCustomizer({ setJobs, defaultData, setTotal , type }) {
   }
 
   const addMapper = {
-    'Detailing': <AddPointsDetailing currentItems={items} setTotalBreakPoints={(data) => addTotalBreakPoints(data, true)} length={items.length} addNewPoint={addNewPoint} />,
-    'Estimation': <AddPointsEstimation currentItems={items} setTotalBreakPoints={(data) => addTotalBreakPoints(data, true)} length={items.length} addNewPoint={addNewPoint} />,
-    'Dimensional Drawing': <AddPointsEstimation currentItems={items} setTotalBreakPoints={(data) => addTotalBreakPoints(data, true)} length={items.length} addNewPoint={addNewPoint} />
+    'Detailing': <AddPointsDetailing currentItems={items} registerCommit={registerCommit} setTotalBreakPoints={(data) => addTotalBreakPoints(data, true)} length={items.length} addNewPoint={addNewPoint} />,
+    'Estimation': <AddPointsEstimation currentItems={items} registerCommit={registerCommit} setTotalBreakPoints={(data) => addTotalBreakPoints(data, true)} length={items.length} addNewPoint={addNewPoint} />,
+    'Dimensional Drawing': <AddPointsEstimation currentItems={items} registerCommit={registerCommit} setTotalBreakPoints={(data) => addTotalBreakPoints(data, true)} length={items.length} addNewPoint={addNewPoint} />
   }
 
   const itemMaper = items.map((data, index) => {
@@ -142,6 +157,13 @@ function RebarJobCustomizer({ setJobs, defaultData, setTotal , type }) {
             {items.length > 0 && <TotalMapper parentTotal={parentTotal} type={type}/>}
           </tbody>
         </table>
+        {onSave && (
+          <div style={{ display: 'flex', justifyContent: 'flex-end', marginTop: '15px' }}>
+            <button type="button" onClick={handleSave} style={{ background: 'var(--redTheme)', color: 'white', border: 'none', borderRadius: '5px', height: '2.5rem', padding: '0 28px', fontSize: '15px', cursor: 'pointer' }}>
+              Save
+            </button>
+          </div>
+        )}
       </div>
     )
 }

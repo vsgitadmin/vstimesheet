@@ -264,6 +264,11 @@ const SidebarDataSTL = [
     heading: "Config",
   },
   {
+    url: "/admin/dashboard/hr/designations/",
+    icon: <AssignmentIndOutlinedIcon />,
+    heading: "Designations",
+  },
+  {
     url: "/admin/dashboard/emps",
     icon: <BadgeOutlinedIcon />,
     heading: "Employees",
@@ -408,6 +413,11 @@ const SidebarDataHR = [
     url: "/admin/dashboard/hr/leaves/",
     icon: <ContactPhoneOutlinedIcon />,
     heading: "Leaves",
+  },
+  {
+    url: "/admin/dashboard/hr/designations/",
+    icon: <AssignmentIndOutlinedIcon />,
+    heading: "Designations",
   },
   {
     url: "/admin/dashboard/reports",

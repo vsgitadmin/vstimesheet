@@ -7,7 +7,7 @@ import { toast } from 'react-toastify';
 import ConfirmationPopup from "./ConfirmationPopup"
 import { updateEmployeeController, getEmployeeBasicDetailsController } from '../../../../src/Controllers/Employee/index'
 import leavetypes from "../../../Constants/leavetypes";
-import designations from '../../../Constants/designation';
+import useDesignations from '../../../Hooks/useDesignations';
 import PersonOutlineIcon from '@mui/icons-material/PersonOutline'
 import WorkOutlineIcon from '@mui/icons-material/WorkOutline'
 import MailOutlineIcon from '@mui/icons-material/MailOutline'
@@ -15,6 +15,7 @@ import BadgeOutlinedIcon from '@mui/icons-material/BadgeOutlined'
 import EventAvailableOutlinedIcon from '@mui/icons-material/EventAvailableOutlined'
 
 const EditEmployee = ({ employeeData, basicData, onFormSubmitAction, setBasicData }) => {
+  const { designations, loaded: designationsLoaded } = useDesignations()
   let [body] = useState({})
   const router = useRouter();
   const [ConfirmPopupOpen, setConfirmPopupOpen] = useState(false)
@@ -111,14 +112,17 @@ const EditEmployee = ({ employeeData, basicData, onFormSubmitAction, setBasicDat
                 <div className={styles.ce_form_group_main} >
                   <div className={`${styles.ce_form_group} ${styles.ce_label}`}>
                     <label>Designation</label>
-                    <select defaultValue={basicData.designation} required onChange={(e) => {
+                    {/* key remounts the select once the list arrives so defaultValue is applied */}
+                    <select key={designationsLoaded ? 'loaded' : 'loading'} defaultValue={basicData.designation} required onChange={(e) => {
                       basicData.designation = e.target.value
                       employeeData.designation = e.target.value
                     }}>
                       <option hidden>Select</option>
-                      {designations.map((role) => {
+                      {(basicData.designation && !designations.includes(basicData.designation)
+                        ? [basicData.designation, ...designations]
+                        : designations).map((role) => {
                         return (
-                          <option>{role}</option>
+                          <option key={role}>{role}</option>
                         )
                       })}
                     </select>

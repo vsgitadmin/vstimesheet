@@ -42,6 +42,7 @@ const Endpoints = {
         patchjobs: "/jobs/update",
         deletejob: "/jobs/delete",
         awardJob: "/jobs/award/job",
+        nextJobNumber: "/jobs/award/next-job-number",
         getAwardedJobs: "/jobs/get/awarded/all",
         patchAwardedJob: "/jobs/awarded/update",
         getDashboardJobs: "/jobs/get/dashboard/all",
@@ -77,6 +78,7 @@ const Endpoints = {
         patchjobs: "/rebar/update",
         deletejob: "/rebar/delete",
         awardJob: "/rebar/award/job",
+        nextJobNumber: "/rebar/award/next-job-number",
         getAwardedJobs: "/rebar/get/awarded/all",
         patchAwardedJob: "/rebar/awarded/update",
         getDashboardJobs: "/rebar/get/dashboard/all",
@@ -280,6 +282,12 @@ const Endpoints = {
     config: {
         updateConfig: '/config/update',
         getConfig: '/config/get'
+    },
+    designation: {
+        all: '/designation/all',
+        create: '/designation/create',
+        update: '/designation/update',
+        delete: '/designation/delete'
     },
     backup: {
         create: '/backup/create',

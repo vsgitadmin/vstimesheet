@@ -1,4 +1,4 @@
-import React, { useContext, useEffect, useState } from 'react'
+import React, { useContext, useEffect, useState, useRef } from 'react'
 import { useRouter } from 'next/router'
 import axios from '../../../../src/Axios/Axios.config'
 import JobCustomizer from '../../../../src/Components/JobCustomizer'
@@ -86,6 +86,16 @@ function Details() {
     const cancelEditMode = () => {
         initialHydration()
         setIsEditing(false)
+    }
+
+    const customizerSaveRef = useRef(null)
+
+    // Save the job without leaving the page or edit mode
+    const saveJob = () => {
+        detail['pending'] = !(detail?.sub_items?.length > 0)
+        axios.patch(job.patchjobs, detail)
+            .then(() => toast.success("Job saved successfully"))
+            .catch(() => toast.error("Unable to save job"))
     }
 
     const updateJob = () => {
@@ -469,11 +479,13 @@ function Details() {
                     <div className="customise_job" style={{ marginTop: '24px' }}>
                         <JobCustomizer setJobs={(data) => detail.sub_items = data}
                             setTotal={(data) => detail.total_breakpoints = data}
-                            defaultData={detail.sub_items} />
+                            defaultData={detail.sub_items}
+                            onSave={saveJob} saveRef={customizerSaveRef} />
                     </div>
 
                     <div className={styles.editActions}>
                         <button className={styles.secondaryBtn} onClick={cancelEditMode}>Cancel</button>
+                        <button className={styles.primaryBtn} onClick={() => customizerSaveRef.current ? customizerSaveRef.current() : saveJob()}>Save</button>
                         <button className={styles.primaryBtn} onClick={() => setConfirmEditPopup(true)}>Update Job</button>
                     </div>
                 </div>

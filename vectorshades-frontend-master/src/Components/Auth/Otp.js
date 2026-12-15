@@ -20,6 +20,8 @@ const Otp = ({onChange}) => {
 
     const handleInput = (currentBox, nextBox, previousBox) => {
         return (event) => {
+            // keep only a single digit per box
+            event.target.value = event.target.value.replace(/\D/g, '').slice(-1);
             if (event.target.value.length === 1) {
                 focusNextBox(currentBox, nextBox);
             } else if (event.target.value.length === 0) {
@@ -69,10 +71,10 @@ const Otp = ({onChange}) => {
                 <p>Enter your 4 digit otp, sented to your email</p>
             </div>
             <div>
-                <input onChange={handleChange} ref={box1} type="number" maxLength="1" />
-                <input onChange={handleChange} ref={box2} type="number" maxLength="1" />
-                <input onChange={handleChange} ref={box3} type="number" maxLength="1" />
-                <input onChange={handleChange} ref={box4} type="number" maxLength="1" />
+                <input onChange={handleChange} ref={box1} type="text" inputMode="numeric" autoComplete="one-time-code" maxLength="1" />
+                <input onChange={handleChange} ref={box2} type="text" inputMode="numeric" autoComplete="off" maxLength="1" />
+                <input onChange={handleChange} ref={box3} type="text" inputMode="numeric" autoComplete="off" maxLength="1" />
+                <input onChange={handleChange} ref={box4} type="text" inputMode="numeric" autoComplete="off" maxLength="1" />
             </div>
         </div>
     );

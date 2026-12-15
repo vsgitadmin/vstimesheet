@@ -12,7 +12,7 @@ import { sectionContext } from '../../../pages/admin/dashboard/projects/[id]'
 import { DeleteDocument } from '../../Controllers/files/index'
 import bytes from 'bytes'
 import PushPinIcon from '@mui/icons-material/PushPin';
-import projectSections from '../../Constants/projectSections'
+import projectSections, { getSectionLabel } from '../../Constants/projectSections'
 import PresignedLink from '../S3/PresignedLink'
 
 // hoisted out of ProjectCloud (was previously declared inside its render
@@ -109,7 +109,7 @@ const RenderCloud = ({ projectId, setCloudSwitch, uploadFile }) => {
                             ) : <div className={styles.pr_cloud_top_folder_top} > </div>}
                         </div>
                         <div className={styles.pr_cloud_top_folder_name} >
-                            <h2><Folder /> {value}</h2>
+                            <h2><Folder /> {getSectionLabel(value)}</h2>
                         </div>
                         <div className={styles.pr_cloud_top_folder_bottom} >
                             {analytics[value] ? <span>{bytes(analytics[value].totalSize)}</span> : <span>0 MB </span>}
@@ -134,7 +134,7 @@ const RenderCloud = ({ projectId, setCloudSwitch, uploadFile }) => {
                                     <h3>{file.fileName}</h3>
                                     <div>
                                         <span>{bytes(file.attributes.size)}</span>
-                                        <span>{file.section}</span>
+                                        <span>{getSectionLabel(file.section)}</span>
                                     </div>
                                 </div>
                             </PresignedLink>

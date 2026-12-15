@@ -1,16 +1,16 @@
 import { useRouter } from 'next/router';
 import CreateEmployee from '../../../../../src/Components/Popups/Hr/CreateEmployee'
 import { CreateEmployeeController } from '../../../../../src/Controllers/Employee/index';
-import { toast } from 'react-toastify';
+import { showEmployeeCreatedToasts, showEmployeeCreateError } from '../../../../../src/Helpers/General/employeeCreateToasts';
 
 const CreateEmployeePage = () => {
   const router = useRouter()
 
   const addEmployee = (data) => {
     CreateEmployeeController(data)
-      .then((res) => toast.success("Employee Created Successfully"))
+      .then((res) => showEmployeeCreatedToasts(res))
       .then(() => router.push('/admin/dashboard/hr/employees'))
-      .catch((err) => { console.log(err.message); toast.error("Employee added Failed") })
+      .catch(showEmployeeCreateError)
   }
 
 

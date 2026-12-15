@@ -118,7 +118,11 @@ function MyApp({ Component, pageProps }) {
   // }, []);
 
   useEffect(() => {
-    if (ParentState && !PublicRoutes.includes(router.pathname)) {
+    if (
+      ParentState &&
+      !PublicRoutes.includes(router.pathname) &&
+      router.pathname.includes("/dashboard")
+    ) {
       const filteredPermission = RoutesPermission.filter(
         (data) => router.pathname.split("/dashboard")[1].search(data.path) != -1
       );

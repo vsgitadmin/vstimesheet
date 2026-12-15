@@ -6,10 +6,11 @@ import { CreateEmployeeController, getEmployeeUIDStatusController } from '../../
 import { toast } from 'react-toastify';
 import ConfirmationPopup from "./ConfirmationPopup"
 import leaveTypes from "../../../Constants/leavetypes";
-import designations from '../../../Constants/designation';
+import useDesignations from '../../../Hooks/useDesignations';
 import { validateCreateEmployeeBody } from '../../../Helpers/General/dataValidation';
 
 const CreateEmployee = ({ createEmp }) => {
+  const { designations } = useDesignations()
   let [body] = useState({})
   const router = useRouter();
   const [ConfirmPopupOpen, setConfirmPopupOpen] = useState(false)
@@ -135,7 +136,7 @@ const CreateEmployee = ({ createEmp }) => {
                 <option hidden>Select</option>
                 {designations.map((role) => {
                   return (
-                    <option>{role}</option>
+                    <option key={role}>{role}</option>
                   )
                 })}
               </select>

@@ -8,6 +8,7 @@ import Loader from '../../../../../src/Helpers/Loader';
 import { Pagination } from '@mui/material';
 import { filterEmployeesController } from '../../../../../src/Controllers/Filters/index'
 import { useViewMode } from '../../../../../src/Hooks/useViewMode'
+import { showEmployeeCreatedToasts, showEmployeeCreateError } from '../../../../../src/Helpers/General/employeeCreateToasts'
 
 function Index() {
 
@@ -62,11 +63,9 @@ function Index() {
     let fixobj = { "pwd": '123' };
     data = Object.assign(data, fixobj);
     CreateEmployeeController(data)
-      .then((res) => {
-        toast.success("Employee Created Successfully");
-      })
+      .then((res) => showEmployeeCreatedToasts(res))
       .then(() => InitialHydration())
-      .catch((err) => { console.log(err.message); toast.error("Employee added Failed") })
+      .catch(showEmployeeCreateError)
   }
 
   const deleteEmp = () => {

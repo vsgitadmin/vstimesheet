@@ -1,9 +1,10 @@
 import { Close } from '@mui/icons-material';
-import { FormControl, MenuItem, Select, Modal, useEffect, Avatar } from '@mui/material';
-import React, { useState } from 'react'
+import { FormControl, MenuItem, Select, Modal, Avatar } from '@mui/material';
+import React, { useState, useEffect, useRef } from 'react'
 import OutsideClickHandler from 'react-outside-click-handler';
 import { toast } from 'react-toastify';
 import { selectEmployeesController } from '../../../../Controllers/Filters/index'
+import { getNextJobNumberController } from '../../../../Controllers/Rebar/index'
 import ProfileImage from '../../../ProfileImage/Image'
 
 function RebarAwardJobPopup({ closePopup, setData }) {
@@ -14,6 +15,21 @@ function RebarAwardJobPopup({ closePopup, setData }) {
     const [isDropDownOpen, setIsDropdownOpen] = useState(false)
     const [Users, setUsers] = useState([])
     const [isUserSelected, setIsUserSelected] = useState(false)
+    const [jobNumber, setJobNumber] = useState('')
+    const jobNumberEdited = useRef(false)
+
+    // Suggest the next VSRD<YY><MM><NN> number; stop once the user types their own
+    const suggestJobNumber = (date) => {
+        getNextJobNumberController(date).then((res) => {
+            const next = res?.data?.response?.jobNumber
+            if (next && !jobNumberEdited.current) {
+                setJobNumber(next)
+                awardDetail.jobNumber = next
+            }
+        }).catch(() => { })
+    }
+
+    useEffect(() => { suggestJobNumber() }, [])
 
     // useEffect(() => {
     //   if(isDropDownOpen){
@@ -61,7 +77,7 @@ function RebarAwardJobPopup({ closePopup, setData }) {
                 <div className='award_popup award_popup_container' >
                     <div>
                         <h1>Award Job</h1>
-                        <input required type="date" onChange={(e) => awardDetail.date = e.target.value} /><br />
+                        <input required type="date" onChange={(e) => { awardDetail.date = e.target.value; suggestJobNumber(e.target.value) }} /><br />
                         <select required onChange={(e) => awardDetail.location = e.target.value}>
                             <option hidden value="">Location</option>
                             <option value="Kochi">Kochi</option>
@@ -96,7 +112,12 @@ function RebarAwardJobPopup({ closePopup, setData }) {
                             </div>
                         </OutsideClickHandler>
 
-                        <input required placeholder='Job NO' type={'text'} onChange={(e) => awardDetail.jobNumber = e.target.value} /><br />
+                        <label>Job No</label>
+                        <input required placeholder='Job NO' type={'text'} value={jobNumber} title='Auto-filled (VSRD + YY + MM + NN). You can type your own.' onChange={(e) => {
+                            jobNumberEdited.current = e.target.value !== ''
+                            setJobNumber(e.target.value)
+                            awardDetail.jobNumber = e.target.value
+                        }} /><br />
                         <textarea placeholder='Notes' required onChange={(e) => awardDetail.notes = e.target.value} /><br />
                     </div>
                     <div>

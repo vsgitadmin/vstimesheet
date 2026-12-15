@@ -24,6 +24,7 @@ import RebarAwardJobPopup from '../../../../src/Components/Popups/Jobs/RebarAwar
 import { useRebarClients } from '../../../../src/Constants/rebarClients'
 import PendingActionsIcon from '@mui/icons-material/PendingActions';
 import RebarTools from '../../../../src/Constants/rebarTools'
+import MultiCheckSelect from '../../../../src/Components/Inputs/MultiCheckSelect'
 
 function Details() {
     const [detail, setDetail] = useState(null);
@@ -84,6 +85,14 @@ function Details() {
                 }, 1000);
             })
             .catch((err) => console.log(err))
+    }
+
+    // Save the job without leaving the page
+    const saveJob = () => {
+        detail['pending'] = !(detail?.sub_items?.length > 0)
+        axios.patch(rebarJob.patchjobs, detail)
+            .then(() => toast.success("Job saved successfully"))
+            .catch(() => toast.error("Unable to save job"))
     }
 
     const holdOrUnHoldJob = () => {
@@ -240,17 +249,12 @@ function Details() {
                                 </div>
                                 <div className='add_reabar_job_input_group' >
                                     <label htmlFor="job_date">Software</label><br />
-                                    <select multiple defaultValue={detail.software} onChange={(e) => {
-                                        const selected = Array.from(e.target.selectedOptions).map(option => option.value);
-                                        detail.software = selected.join(',');
-                                    }}>
-                                        <option hidden>Select Tool</option>
-                                        {RebarTools.map((type) => (
-                                            <option key={type} value={type}>
-                                                {type}
-                                            </option>
-                                        ))}
-                                    </select>
+                                    <MultiCheckSelect
+                                        options={RebarTools}
+                                        defaultValue={detail.software}
+                                        placeholder='Select Tool'
+                                        onChange={(value) => detail.software = value}
+                                    />
                                 </div>
                                 <div className='add_reabar_job_input_group' >
                                     <SelectUserInput createJob={true} returnUser={handleSalesSelect} returnRaw={true}
@@ -307,7 +311,8 @@ function Details() {
                 <div className="customise_job">
                     <RebarJobCustomizer type={jobType} setJobs={(data) => detail.sub_items = data}
                         setTotal={(data) => detail.total_breakpoints = data}
-                        defaultData={detail.sub_items} />
+                        defaultData={detail.sub_items}
+                        onSave={saveJob} />
                 </div>
             </div>
             <div className={styles.job_analytics_main} style={{ padding: "40px", paddingBottom: '0px' }}>

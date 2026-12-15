@@ -2,7 +2,7 @@ import { Add, Description, FiberManualRecord, LocationOnOutlined, NotificationsO
 import { Bar, BarChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import ProfileImage from '../ProfileImage/Image'
 import styles from '../../../styles/ProjectSummary.module.css'
-import projectSections from '../../Constants/projectSections';
+import projectSections, { getSectionLabel } from '../../Constants/projectSections';
 
 
 const ProjectSummary = ({ data ,projectData}) => {
@@ -46,7 +46,7 @@ const ProjectSummary = ({ data ,projectData}) => {
                       <div className={styles.acq_item_top} >
                         <div>
                           <FiberManualRecord style={{ fill: "#4CAF50" }} />
-                          {section}
+                          {getSectionLabel(section)}
                         </div>
                         {filtered.length > 0 && <>
                           <div>
@@ -139,7 +139,7 @@ const ProjectSummary = ({ data ,projectData}) => {
                                   </>}
                                 </div>
                                 <div>
-                                  {section}
+                                  {getSectionLabel(section)}
                                   <div className={styles.progress_bar} ><div style={{ width: `0%`, background: "#4CAF50" }} ></div></div>
                                   <span>{`0.00%`}</span>
                                 </div>
