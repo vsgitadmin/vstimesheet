@@ -7,6 +7,7 @@ const OnboardingSuccessTemplate = require("../../../Config/Templates/OnboardingS
 const activationReviewTemplate = require("../../../Config/Templates/activationReviewTemplate");
 const { sendEmailFunction } = require("../Communication");
 const { withEmailBanner } = require("../../../Helpers/Functions/General/emailBanner");
+const { getFrontendUrl } = require('../../../Helpers/Functions/General/frontendUrl'); // [LOCAL] reads FRONTEND_URL from .env
 
 const createEmployeeActivationRequest = async (body) => {
     try {
@@ -77,7 +78,7 @@ const ApproveEmployeeActivationRequests = async (id) => {
             }
         }
         let passwordConfigKey = await encryptDataToJwt({ _id: id })
-        await sendEmail(eData.personalEmail, 'Set password for vectorshades', OnboardingSuccessTemplate(await withEmailBanner({ link: `http://localhost:3000/auth/password/set?key=${passwordConfigKey}`, name: eData.firstName, email: eData.email })))
+        await sendEmail(eData.personalEmail, 'Set password for vectorshades', OnboardingSuccessTemplate(await withEmailBanner({ link: `${getFrontendUrl()}/auth/password/set?key=${passwordConfigKey}`, name: eData.firstName, email: eData.email })))
         return approveRequest
     } catch (err) {
         throw err;

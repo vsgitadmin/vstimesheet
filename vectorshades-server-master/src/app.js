@@ -1,6 +1,8 @@
 const express = require("express");
 const path = require('path');
 require('dotenv').config({ path: path.resolve(__dirname, '..', '.env') });
+// Validate required URLs (BACKEND_URL, FRONTEND_URL) right after .env loads.
+require('../config');
 const cors = require("cors");
 const { connectDb } = require("../src/Config/Database/DbConnection");
 const CreateRoutes = require("./Helpers/Functions/Routes/CreateRoute");

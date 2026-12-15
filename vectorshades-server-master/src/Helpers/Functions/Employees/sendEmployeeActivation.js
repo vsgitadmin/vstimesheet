@@ -1,5 +1,5 @@
 const sendMail = require("../ThirdParty/email")
-const BACKEND_URL = process.env.BACKEND_URL
+const { BACKEND_URL } = require('../../../../config');
 const sendEmployeeActivationMail = (body) => {
     const html =
         `
@@ -10,7 +10,7 @@ const sendEmployeeActivationMail = (body) => {
         <h4>Email : ${body.email}</h4>
         <h4>Password : ${body.pwd}</h4>
       </div>
-      <a href="${BACKEND_URL || 'http://localhost:50000/'}activation?id=${body.activation}" style="margin: 0; padding: 0; border: none; color: white;background: #e64848;border-radius: 20px;text-decoration: none;padding: 15px;padding-bottom: 9px;padding-top: 9px;cursor: pointer;" href="/index.html">Activation Link</a>
+      <a href="${BACKEND_URL}/activation?id=${body.activation}" style="margin: 0; padding: 0; border: none; color: white;background: #e64848;border-radius: 20px;text-decoration: none;padding: 15px;padding-bottom: 9px;padding-top: 9px;cursor: pointer;" href="/index.html">Activation Link</a>
     </div>
   </div>
 

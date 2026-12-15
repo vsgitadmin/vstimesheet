@@ -1,6 +1,6 @@
 const express = require("express")
 const rebarJobsRoute = express.Router();
-const { getAllJobsController, CreateJobController,getAllPendingJobsController, patchDashboardJobController, GenerateJobReportController, getJobDashboardController, getMonthlyJobAnalyticsController, getMonthlyDashboardJobsAnalyticsController, updateJobController, DeleteJobController, GetJObDetailsController, AwardJobController, getAwardedJobsController, patchAwardedJobController, getProjectDashboardJobsController, getJobActivities, getTotalNumberOfJobsController, getTotalNumberOfJAwardedjobsController, getFilterdJobsController, getFilterdAwardedJobsController, getFilterdProjectsController, getEmployeeSalesPerfomanceController , getRebarJobController , updateRebarJobController, getRebarJobListController, getRebarJobsController, getChangeOrdersController, createChangeOrderController, updateChangeOrderController, deleteChangeOrderController} = require("../../Controllers/Controller/rebar.controller")
+const { getAllJobsController, CreateJobController,getAllPendingJobsController, patchDashboardJobController, GenerateJobReportController, getJobDashboardController, getMonthlyJobAnalyticsController, getMonthlyDashboardJobsAnalyticsController, updateJobController, DeleteJobController, GetJObDetailsController, AwardJobController, getAwardedJobsController, patchAwardedJobController, getProjectDashboardJobsController, getJobActivities, getTotalNumberOfJobsController, getTotalNumberOfJAwardedjobsController, getFilterdJobsController, getFilterdAwardedJobsController, getFilterdProjectsController, getEmployeeSalesPerfomanceController , getRebarJobController , updateRebarJobController, getRebarJobListController, getRebarJobsController, getChangeOrdersController, createChangeOrderController, updateChangeOrderController, deleteChangeOrderController, getNextJobNumberController} = require("../../Controllers/Controller/rebar.controller")
 
 rebarJobsRoute.get('/all', getAllJobsController);
 rebarJobsRoute.get('/pending/all', getAllPendingJobsController);
@@ -9,6 +9,7 @@ rebarJobsRoute.patch('/update', updateJobController);
 rebarJobsRoute.delete('/delete', DeleteJobController);
 rebarJobsRoute.get('/details', GetJObDetailsController);
 rebarJobsRoute.post('/award/job', AwardJobController);
+rebarJobsRoute.get('/award/next-job-number', getNextJobNumberController);
 rebarJobsRoute.get('/get/awarded/all', getAwardedJobsController);
 rebarJobsRoute.get('/get/dashboard/all', getProjectDashboardJobsController);
 rebarJobsRoute.patch('/awarded/update', patchAwardedJobController);

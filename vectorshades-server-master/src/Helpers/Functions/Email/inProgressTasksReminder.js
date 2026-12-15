@@ -1,8 +1,9 @@
 const sendEmail = require('./sendEmail');
 const { withEmailBanner } = require('../General/emailBanner');
 
-const frontendBase = () =>
-    (process.env.FRONTEND_URL || 'https://vectorshades-frontend.vercel.app').replace(/\/+$/, '');
+const { getFrontendUrl } = require('../General/frontendUrl');
+
+const frontendBase = () => getFrontendUrl();
 
 function formatTaskForClient(task) {
     const taskId = String(task._id);

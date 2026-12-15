@@ -20,6 +20,7 @@ const billingRoute = require("../Route/billing")
 const configRoute = require('../Route/config')
 const punchingInfoRoute = require('../Route/punchingInfo')
 const backupRoute = require('../Route/backup')
+const designationRoute = require('../Route/designation')
 
 const AllRoutes = {
     employeeRoute,
@@ -43,7 +44,8 @@ const AllRoutes = {
     billingRoute,
     configRoute,
     punchingInfoRoute,
-    backupRoute
+    backupRoute,
+    designationRoute
 }
 
 module.exports = AllRoutes

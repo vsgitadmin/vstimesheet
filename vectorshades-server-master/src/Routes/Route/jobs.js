@@ -1,6 +1,6 @@
 const express = require("express")
 const jobsRoute = express.Router();
-const { getAllJobsController, CreateJobController,getAllPendingJobsController, patchDashboardJobController, GenerateJobReportController, getJobDashboardController, getMonthlyJobAnalyticsController, getMonthlyDashboardJobsAnalyticsController, updateJobController, DeleteJobController, GetJObDetailsController, AwardJobController, getAwardedJobsController, patchAwardedJobController, getProjectDashboardJobsController, getJobActivities, getTotalNumberOfJobsController, getTotalNumberOfJAwardedjobsController, getFilterdJobsController, getFilterdAwardedJobsController, getFilterdProjectsController, getEmployeeSalesPerfomanceController , getRebarJobController , updateRebarJobController, getRebarJobListController, getRebarJobsController, createSubmissionsController, getSubmissionsController, deleteSubmissionsController, getChangeOrdersController, createChangeOrderController, updateChangeOrderController, deleteChangeOrderController, createChangeOrdersController, generateDashboardReportController, generateSubmissionsReportController} = require("../../Controllers/Controller/jobs.controller");
+const { getAllJobsController, CreateJobController,getAllPendingJobsController, patchDashboardJobController, GenerateJobReportController, getJobDashboardController, getMonthlyJobAnalyticsController, getMonthlyDashboardJobsAnalyticsController, updateJobController, DeleteJobController, GetJObDetailsController, AwardJobController, getAwardedJobsController, patchAwardedJobController, getProjectDashboardJobsController, getJobActivities, getTotalNumberOfJobsController, getTotalNumberOfJAwardedjobsController, getFilterdJobsController, getFilterdAwardedJobsController, getFilterdProjectsController, getEmployeeSalesPerfomanceController , getRebarJobController , updateRebarJobController, getRebarJobListController, getRebarJobsController, createSubmissionsController, getSubmissionsController, deleteSubmissionsController, getChangeOrdersController, createChangeOrderController, updateChangeOrderController, deleteChangeOrderController, createChangeOrdersController, generateDashboardReportController, generateSubmissionsReportController, getNextJobNumberController } = require("../../Controllers/Controller/jobs.controller");
 
 jobsRoute.get('/all', getAllJobsController);
 jobsRoute.get('/pending/all', getAllPendingJobsController);
@@ -9,6 +9,7 @@ jobsRoute.patch('/update', updateJobController);
 jobsRoute.delete('/delete', DeleteJobController);
 jobsRoute.get('/details', GetJObDetailsController);
 jobsRoute.post('/award/job', AwardJobController);
+jobsRoute.get('/award/next-job-number', getNextJobNumberController);
 jobsRoute.get('/get/awarded/all', getAwardedJobsController);
 jobsRoute.get('/get/dashboard/all', getProjectDashboardJobsController);
 jobsRoute.patch('/awarded/update', patchAwardedJobController);

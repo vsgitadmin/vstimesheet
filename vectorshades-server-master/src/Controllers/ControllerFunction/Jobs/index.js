@@ -14,6 +14,7 @@ const { parse } = require('json2csv');
 const { taskModel, taskActivityModel, activityModel } = require("../../../Models/Projects");
 const { randomUUID } = require("crypto");
 const sendEmail = require("../../../Helpers/Functions/Email/sendEmail");
+const { getFrontendUrl } = require('../../../Helpers/Functions/General/frontendUrl'); // [LOCAL] reads FRONTEND_URL from .env
 
 const GetAllJobs = async (query) => {
     try {
@@ -87,7 +88,7 @@ const CreateJob = async (body) => {
                     project: body.project,
                     task: '',
                     message: `New Job Assigned ${body.project} . Please log in to dashboard for more details`,
-                    link: `https://vectorshades-frontend.vercel.app`
+                    link: `${getFrontendUrl()}`
                 }))
             await sendEmailFunction({ to: employee.email, subject: `New Job Assigned ${body.project}`, html: templateCode })
         })
@@ -378,7 +379,7 @@ const awardJob = async (body, user) => {
                             project: job.project,
                             task: job.project,
                             message: 'You have been awarded a project. Please log in to dashboard for more details',
-                            link: `https://vectorshades-frontend.vercel.app/admin/dashboard/projects/${data._id}`
+                            link: `${getFrontendUrl()}/admin/dashboard/projects/${data._id}`
                         }));
 
                         await sendEmailFunction({
@@ -1075,7 +1076,24 @@ const deleteChangeOrder = async (id) => {
     }
 }
 
+// Next suggested steel job number: YY-<LOC> + 3-digit yearly sequence (e.g. 26-CH037)
+const STEEL_LOCATION_CODES = { chennai: 'CH', kochi: 'KO' }
+const getNextSteelJobNumber = async (date, location) => {
+    const d = date ? new Date(date) : new Date()
+    const base = isNaN(d.getTime()) ? new Date() : d
+    const code = STEEL_LOCATION_CODES[String(location || '').trim().toLowerCase()]
+    if (!code) throw new Error('location required')
+    const prefix = `${String(base.getFullYear()).slice(-2)}-${code}`
+    const existing = await awardedJobsModel.find({ jobNumber: { $regex: `^\\s*${prefix}\\d+\\s*$`, $options: 'i' } }).select('jobNumber').lean()
+    const maxSeq = existing.reduce((max, j) => {
+        const n = parseInt(String(j.jobNumber).trim().slice(prefix.length), 10)
+        return Number.isFinite(n) && n > max ? n : max
+    }, 0)
+    return `${prefix}${String(maxSeq + 1).padStart(3, '0')}`
+}
+
 module.exports = {
+    getNextSteelJobNumber,
     GetAllJobs,
     CreateJob,
     patchJob,

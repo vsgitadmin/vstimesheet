@@ -190,6 +190,10 @@ const roleConfig = [
         permissions: ['EMP', 'SA', 'HR', 'PA', 'RB', 'STL']
     },
     {
+        path: "/jobs/award/next-job-number",
+        permissions: ['EMP', 'SA', 'HR', 'PA', 'RB', 'STL']
+    },
+    {
         path: "/jobs/dashboard",
         permissions: ['EMP', 'SA', 'HR', 'PA', 'RB', 'STL']
     },
@@ -350,6 +354,10 @@ const roleConfig = [
     },
     {
         path: "/rebar/award/job",
+        permissions: ['EMP', 'SA', 'HR', 'PA', 'RB', 'STL']
+    },
+    {
+        path: "/rebar/award/next-job-number",
         permissions: ['EMP', 'SA', 'HR', 'PA', 'RB', 'STL']
     },
     {
@@ -1221,6 +1229,23 @@ const roleConfig = [
     {
         path: "/config/delete",
         permissions: ["SA", "HR", "PA", "EMP", "STL"],
+    },
+    // ================= Designation Section ======================== //
+    {
+        path: "/designation/all",
+        permissions: ["SA", "HR", "PA", "EMP", "STL", "RB"],
+    },
+    {
+        path: "/designation/create",
+        permissions: ["SA", "HR"],
+    },
+    {
+        path: "/designation/update",
+        permissions: ["SA", "HR"],
+    },
+    {
+        path: "/designation/delete",
+        permissions: ["SA", "HR"],
     },
     // ================= Punching Info Section ======================== //
     {

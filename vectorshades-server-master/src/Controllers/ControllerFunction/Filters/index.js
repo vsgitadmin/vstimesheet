@@ -1036,10 +1036,26 @@ async function generateTimesheetDataFromDB(body) {
       },
       { $unwind: { path: '$awardedJobDetails', preserveNullAndEmptyArrays: true } },
       {
+        // Rebar jobs live in a separate collection
+        $lookup: {
+          from: 'awarded_rebar_jobs',
+          localField: 'job',
+          foreignField: 'jobId',
+          as: 'awardedRebarJobDetails'
+        }
+      },
+      { $unwind: { path: '$awardedRebarJobDetails', preserveNullAndEmptyArrays: true } },
+      {
         $project: {
           _id: 1,
           projectName: 1,
-          poNumber: '$awardedJobDetails.jobNumber'
+          poNumber: {
+            $cond: [
+              { $eq: ['$rebar', true] },
+              { $ifNull: ['$awardedRebarJobDetails.jobNumber', '$awardedJobDetails.jobNumber'] },
+              { $ifNull: ['$awardedJobDetails.jobNumber', '$awardedRebarJobDetails.jobNumber'] }
+            ]
+          }
         }
       }
     ]);

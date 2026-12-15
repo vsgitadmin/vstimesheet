@@ -14,6 +14,7 @@ const { computeInProgressHours, finalTwoActivities } = require("../../../Helpers
 const { withEmailBanner } = require("../../../Helpers/Functions/General/emailBanner");
 const { trusted } = require("mongoose");
 const { getWorkedSessionsForDay } = require("../../../Helpers/Functions/General/data");
+const { getFrontendUrl } = require('../../../Helpers/Functions/General/frontendUrl'); // [LOCAL] reads FRONTEND_URL from .env
 
 const createProject = async (body, user) => {
     try {
@@ -199,7 +200,7 @@ const createTask = async (body) => {
             task: task.name,
             assignedTo: body.assignedToName,
             message: 'You have been assigned a new task. Please log in to dashboard for more details',
-            link: `https://vectorshades-frontend.vercel.app/admin/dashboard/projects/${body.projectId}`
+            link: `${getFrontendUrl()}/admin/dashboard/projects/${body.projectId}`
         }));
 
         const leadNotifyCodeCode = notifyTaskTemplate(await withEmailBanner({
@@ -208,7 +209,7 @@ const createTask = async (body) => {
             task: task.name,
             assignedTo: body.assignedToName,
             message: `New Task Created for ${project.projectName} Please log in to dashboard for more details`,
-            link: `https://vectorshades-frontend.vercel.app/admin/dashboard/projects/${body.projectId}`
+            link: `${getFrontendUrl()}/admin/dashboard/projects/${body.projectId}`
         }));
 
         let notifyEmails = []
@@ -363,7 +364,7 @@ const editSingleTasks = async (body, user, source) => {
                     task: userTask.name,
                     assignedTo: userTask.assignedToName,
                     message,
-                    link: `https://vectorshades-frontend.vercel.app/admin/dashboard/projects/${userTask.projectId}?taskpopup=${userTask._id}&group=${userTask.section}`
+                    link: `${getFrontendUrl()}/admin/dashboard/projects/${userTask.projectId}?taskpopup=${userTask._id}&group=${userTask.section}`
                 }));
                 try {
                     await sendEmailFunction({ to: employee.email, subject, html: templateCode });

@@ -1,4 +1,7 @@
-module.exports = ({ name, link, email, bannerUrl = '' }) => {
+const { getFrontendUrl } = require('../../Helpers/Functions/General/frontendUrl'); // [LOCAL] reads FRONTEND_URL from .env
+
+module.exports = ({ name, link, email, password, bannerUrl = '' }) => {
+    const forgotPasswordLink = `${getFrontendUrl()}/auth/password/forget`;
     return `<div style="background-color:#f1f1f1;padding:20px 10px">  
     <div style="width: 800px;;margin:0 auto;border-radius:5px"> 
                 <div style="background-image: url('${bannerUrl}'); width: 100%; height: 200px; background-size: cover;" ></div>
@@ -31,13 +34,13 @@ module.exports = ({ name, link, email, bannerUrl = '' }) => {
                     <li style="padding: 3px;" ><span style="font-weight: bold;" >And More: </span>Explore additional features designed to optimize your workflow and enhance your overall work experience.</li>
                 </ul>
     
-                <p style="font-family:'Work Sans',sans-serif;" >Your registered email is: <span style="font-weight: bold;" >${email}</span> and default password is <span style="font-weight: bold;" >1234</span> Please use this email for all work-related correspondence.</p>
+                <p style="font-family:'Work Sans',sans-serif;" >Your registered email is: <span style="font-weight: bold;" >${email}</span>${password ? ` and default password is <span style="font-weight: bold;" >${password}</span>` : ''}. Please use this email for all work-related correspondence.</p>
             </div>    
     
             <p style="font-family:'Work Sans',sans-serif;" > To ensure the security of your account, please establish your password by clicking on the link provided:</p>
                 
             <div style="vertical-align:top;text-align:right;display:inline-block;margin-top: 20px;"> 
-                  <a href="${link || 'https://vectorshades-frontend.vercel.app/auth/password/forget'}" style="background-color:#e64848;border:none;padding:8px 30px;color:#fff;font-size:16px;font-weight:500;border-radius:4px;font-family:'Work Sans',sans-serif;display:inline-block;text-decoration:none;margin-top:0px;text-align:center">SET PASSWORD</a>
+                  <a href="${link || forgotPasswordLink}" style="background-color:#e64848;border:none;padding:8px 30px;color:#fff;font-size:16px;font-weight:500;border-radius:4px;font-family:'Work Sans',sans-serif;display:inline-block;text-decoration:none;margin-top:0px;text-align:center">SET PASSWORD</a>
             </div>
     
             <h2 style="font-weight:600;font-size:16px;margin:0; font-family:'Work Sans',sans-serif;margin-top: 20px;">Best Regards</h2>

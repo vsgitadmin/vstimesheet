@@ -1,9 +1,11 @@
 import nodemailer from 'nodemailer';
 
-const EMAIL = 'vsconsole@vectorshades.com';
-const EMAIL_PASSWORD = 'a2VzFV84a((#ABx'; // Consider securing this
+// Set EMAIL and EMAIL_PASSWORD in the Lambda's environment variables (Configuration > Environment variables).
+const EMAIL = process.env.EMAIL;
+const EMAIL_PASSWORD = process.env.EMAIL_PASSWORD;
 
 const sendEmail = (to, subject, html) => {
+    if (!EMAIL || !EMAIL_PASSWORD) return Promise.reject(new Error('EMAIL and EMAIL_PASSWORD environment variables must be set'));
     return new Promise((resolve, reject) => {
         const transporter = nodemailer.createTransport({
             host: 'smtp.office365.com',

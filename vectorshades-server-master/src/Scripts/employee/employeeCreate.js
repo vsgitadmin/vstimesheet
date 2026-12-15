@@ -1,3 +1,6 @@
+const path = require('path');
+require('dotenv').config({ path: path.resolve(__dirname, '../../../.env') });
+const { BACKEND_URL } = require('../../../config');
 const employees = require('./employee.json');
 const bearerToken = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHBpcmVzSW4iOiI4aCIsImRhdGEiOnsiaWQiOiI4YTNkNDQzOC0wZWFhLTRhNzctYWNhZC1iNTA0OTU3OTljZmYiLCJlbWFpbCI6InR2c3JlZWpheWFAZ21haWwuY29tIiwicm9sZSI6IkhSIiwibmFtZSI6IlNyZWVqYXlhIFRWIn0sImlhdCI6MTczMDA5NzU3M30.D3VOFch92ZuPw8atf_wYbXy7HZRfoz_cI-EpetV-wp0'; // Replace with your actual token
 const removeDuplicates = (employees) => {
@@ -50,7 +53,7 @@ const createEmployees = async (employees) => {
     };
 
     try {
-      const response = await fetch('http://localhost:50000/employee/create', {
+      const response = await fetch(`${BACKEND_URL}/employee/create`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

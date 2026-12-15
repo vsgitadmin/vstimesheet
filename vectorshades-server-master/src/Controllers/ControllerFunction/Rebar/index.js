@@ -770,7 +770,23 @@ const deleteChangeOrder = async (id) =>{
     }
 }
 
+// Next suggested rebar job number: VSRD + YY + MM + 2-digit sequence (e.g. VSRD261201)
+const getNextRebarJobNumber = async (date) => {
+    const d = date ? new Date(date) : new Date()
+    const base = isNaN(d.getTime()) ? new Date() : d
+    const yy = String(base.getFullYear()).slice(-2)
+    const mm = String(base.getMonth() + 1).padStart(2, '0')
+    const prefix = `VSRD${yy}${mm}`
+    const existing = await awardedJobsModel.find({ jobNumber: { $regex: `^${prefix}\\d+$` } }).select('jobNumber').lean()
+    const maxSeq = existing.reduce((max, j) => {
+        const n = parseInt(String(j.jobNumber).slice(prefix.length), 10)
+        return Number.isFinite(n) && n > max ? n : max
+    }, 0)
+    return `${prefix}${String(maxSeq + 1).padStart(2, '0')}`
+}
+
 module.exports = {
+    getNextRebarJobNumber,
     GetAllJobs,
     CreateJob,
     patchJob,

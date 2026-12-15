@@ -20,7 +20,8 @@ const {
     rebarJobsRoute,
     billingRoute,
     punchingInfoRoute,
-    backupRoute
+    backupRoute,
+    designationRoute
 } = require("../Extractor/Extractor")
 
 let routes = []
@@ -48,6 +49,7 @@ PushRoute("/billing", billingRoute);
 PushRoute('/config', configRoute)
 PushRoute('/punching-info', punchingInfoRoute)
 PushRoute('/backup', backupRoute)
+PushRoute('/designation', designationRoute)
 
 // Public test endpoints
 PushRoute('/public', publicRoute)

@@ -1,3 +1,4 @@
+const { BACKEND_URL } = require('../../../../config');
 const {
     reports: { reportModel }, employee: { employeeModel }, jobs: { awardedJobsModel, jobModel, ProjectDashboardModel }
 } = require("../../../Models/Extractor/index")
@@ -142,7 +143,7 @@ const generateCsvReportFunction = async (body, userId) => {
                     let doc = {
                         createdBy: { name: `${user.firstName} ${user.lastName}`, userId },
                         fileName: filename,
-                        url: `http://localhost:50000/public/` + filename.replace(' ', '') + '.xlsx',
+                        url: `${BACKEND_URL}/public/` + filename.replace(' ', '') + '.xlsx',
                         type: body.type
                     }
                     if (search) {

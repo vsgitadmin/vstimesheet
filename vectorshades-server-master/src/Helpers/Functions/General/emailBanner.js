@@ -1,3 +1,4 @@
+const { FILE_SERVER } = require('../../../../config');
 
 
 const BANNER_PATH = '/public/wallpaper.jpeg';
@@ -13,13 +14,7 @@ function getEmailBannerAbsoluteUrl() {
     return String(explicit).trim().replace(/\/+$/, '');
   }
 
-  let base = (process.env.FILE_SERVER || process.env.BACKEND_URL || '').trim();
-  if (!base) {
-    const port = process.env.PORT || process.env.port || 50000;
-    base = `http://localhost:${port}`;
-  }
-
-  base = base.replace(/\/+$/, '');
+  let base = FILE_SERVER;
   if (!/^https?:\/\//i.test(base)) {
     base = `http://${base.replace(/^\/+/, '')}`;
   }

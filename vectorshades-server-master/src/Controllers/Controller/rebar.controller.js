@@ -1,4 +1,4 @@
-const { GetAllJobs, CreateJob, patchJob, DeleteJob,GetAllPendingJobs, GetJob, awardJob, getAwardedJob, getJobDashboard, patchAwardedJob, GetAwardedJobs, getMonthlyDashboardJobAnalytics, getAwardedJobByJob, getMonthlyJobAnalytics, GetDashbBoardJobs, patchDashboardJob, getJobActivity, getTotalNumberofJobs, getTotalNumberofAwardedJobs, getFilterdJobs, getFilterdAwardedJobs, getFilterdProjects, generateReportJob, getEmployeeSalesPerfomance, getRebarJob, updateRebarJob, getRebarJobList, getRebarJobs, getRebarChangeOrders, createRebarChangeOrder, updateRebarChangeOrder, deleteChangeOrder } = require("../ControllerFunction/Rebar/index")
+const { GetAllJobs, CreateJob, patchJob, DeleteJob,GetAllPendingJobs, GetJob, awardJob, getAwardedJob, getJobDashboard, patchAwardedJob, GetAwardedJobs, getMonthlyDashboardJobAnalytics, getAwardedJobByJob, getMonthlyJobAnalytics, GetDashbBoardJobs, patchDashboardJob, getJobActivity, getTotalNumberofJobs, getTotalNumberofAwardedJobs, getFilterdJobs, getFilterdAwardedJobs, getFilterdProjects, generateReportJob, getEmployeeSalesPerfomance, getRebarJob, updateRebarJob, getRebarJobList, getRebarJobs, getRebarChangeOrders, createRebarChangeOrder, updateRebarChangeOrder, deleteChangeOrder, getNextRebarJobNumber } = require("../ControllerFunction/Rebar/index")
 const { response: { jobResponse } } = require("../../Classes/index")
 
 const getAllJobsController = async (req, res) => {
@@ -216,7 +216,15 @@ const deleteChangeOrderController = async (req, res) => {
     res.status(response.failed ? 400 : 200).json(response)
 }
 
+const getNextJobNumberController = async (req, res) => {
+    const response = await getNextRebarJobNumber(req.query.date)
+        .then((jobNumber) => new jobResponse("next job number", { jobNumber }, false))
+        .catch((err) => new jobResponse(err.message, null, true))
+    res.status(response.failed ? 400 : 200).json(response)
+}
+
 module.exports = {
+    getNextJobNumberController,
     getAllJobsController,
     CreateJobController,
     updateJobController,

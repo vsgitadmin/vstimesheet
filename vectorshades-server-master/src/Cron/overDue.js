@@ -4,6 +4,7 @@ const { taskModel } = require('../Models/Projects');
 const notifyTaskTemplate = require('../Config/Templates/notifyTaskTemplate');
 const { sendEmailFunction, createNotification } = require('../Controllers/ControllerFunction/Communication');
 const { withEmailBanner } = require('../Helpers/Functions/General/emailBanner');
+const { getFrontendUrl } = require('../Helpers/Functions/General/frontendUrl'); // [LOCAL] reads FRONTEND_URL from .env
 
 async function sendTaskNotification({ userTask, project, recipientId, recipientName, subject, message }) {
   const employee = await employeeModel.findById(recipientId).select('email');
@@ -13,7 +14,7 @@ async function sendTaskNotification({ userTask, project, recipientId, recipientN
     task: userTask.name,
     assignedTo: userTask.assignedToName,
     message,
-    link: `https://vectorshades-frontend.vercel.app/admin/dashboard/projects/${userTask.projectId}?taskpopup=${userTask._id}&group=${userTask.section}`
+    link: `${getFrontendUrl()}/admin/dashboard/projects/${userTask.projectId}?taskpopup=${userTask._id}&group=${userTask.section}`
   }));
   await sendEmailFunction({ to: employee.email, subject, html: templateCode });
   await createNotification({ text: subject, reciever: employee._id, link: `/admin/dashboard/projects/${userTask.projectId}?taskpopup=${userTask._id}&group=${userTask.section}` })

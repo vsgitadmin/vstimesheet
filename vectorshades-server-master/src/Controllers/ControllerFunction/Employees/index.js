@@ -18,6 +18,7 @@ const { auth: { JWTtoDecoder }, employee: { sendEmployeeActivationMail } } = req
 const moment = require("moment");
 const getBusinessDays = require("../../../Helpers/Functions/General/getBussinessDays");
 const { getWeekSuffix } = require("../../../Helpers/Functions/General/getWeekSuffix");
+const { getFrontendUrl } = require('../../../Helpers/Functions/General/frontendUrl'); // [LOCAL] reads FRONTEND_URL from .env
 const { randomInt } = require("crypto");
 const { encryptPassword } = require("../../../Helpers/Functions/General/crypter");
 const ForgotPasswordOtpTemplate = require("../../../Config/Templates/ForgotPasswordOtpTemplate");
@@ -70,8 +71,11 @@ const createEmployee = async (body) => {
         //     employeeName: employee.firstName + " " + employee.lastName
         // });
         body.activation = employee.activationId
-        const to = employee.personalEmail || employee.email;
-        const link = `https://tsm.vectorshades.com?id=${body.activation}`;
+        // Welcome email goes to the work email; personal email is only a fallback.
+        const to = employee.email || employee.personalEmail;
+        const link = `${getFrontendUrl()}?id=${body.activation}`;
+        // Reported back to the HR screen so a failed welcome email is not silent.
+        const onboardingEmail = { sent: false, to, error: null };
         try {
             await sendEmail(
                 to,
@@ -79,14 +83,17 @@ const createEmployee = async (body) => {
                 onboardingTemplate(await withEmailBanner({
                     link,
                     name: `${employee.firstName} ${employee.lastName}`,
-                    email: employee.email
+                    email: employee.email,
+                    password: employee.pwd // default is "initial" (employee model)
                 }))
             )
+            onboardingEmail.sent = true
         } catch (e) {
             // Do not fail employee creation just because SMTP failed.
-            console.log('[onboarding-email] failed to send:', e && e.message ? e.message : e)
+            onboardingEmail.error = e && e.message ? e.message : String(e)
+            console.log('[onboarding-email] failed to send:', onboardingEmail.error)
         }
-        return employee;
+        return { employee, onboardingEmail };
     } catch (err) {
         throw err;
     }

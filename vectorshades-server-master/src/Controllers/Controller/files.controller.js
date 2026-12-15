@@ -4,7 +4,7 @@ const { employee: { employeeModel } } = require('../../Models/Extractor/index');
 const { employee: { processEmployeeActivationRequest } } = require("../../Helpers/Extractor/index")
 const axios = require('axios');
 const { fillOnboardingBody } = require('../../Helpers/Functions/General/data');
-const { FILE_SERVER } = require('../../../config');
+const { FILE_SERVER, BACKEND_URL } = require('../../../config');
 const { s3KeyFromLocationOrKey } = require('../../Helpers/Functions/S3/index');
 
 /**
@@ -27,8 +27,7 @@ function resolvePhotoPathForGeneration(photoPath) {
     const fileName = trimmed.split('/').filter(Boolean).pop();
     const localPath = path.join(__dirname, '../../../public/profile', fileName);
     if (fileName && fs.existsSync(localPath)) {
-        const port = process.env.PORT || 8000;
-        return `http://127.0.0.1:${port}/public/profile/${fileName}`;
+        return `${BACKEND_URL}/public/profile/${fileName}`;
     }
 
     return trimmed.replace(/^\/+/, '');
@@ -121,7 +120,7 @@ const getEmployeeActivatedDocumentController = async (req, res) => {
             data.photo_path = resolvePhotoPathForGeneration(data.photo_path)
         }
 
-        const fileServer = (FILE_SERVER || 'http://127.0.0.1:50000/').replace(/\/+$/, '')
+        const fileServer = FILE_SERVER
         const response = await axios.post(
             `${fileServer}/files/generate/activation`,
             { id: req.query.id, data, name: details.firstName },

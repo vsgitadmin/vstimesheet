@@ -9,7 +9,7 @@ const getAllEmployeeController = async (req, res) => {
 
 const createEmployeeController = async (req, res) => {
     const response = await createEmployee(req.body)
-        .then((emp) => new employeeResponse("employee created", { id: emp._id, activation_id: emp.activationId }, false))
+        .then(({ employee: emp, onboardingEmail }) => new employeeResponse("employee created", { id: emp._id, activation_id: emp.activationId, onboardingEmail }, false))
         .catch((err) => new employeeResponse(err.message, null, true))
     res.status(response.failed ? 400 : 200).json(response)
 }
