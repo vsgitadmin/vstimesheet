@@ -58,6 +58,10 @@ const transporter = nodemailer.createTransport({
   host: SMTP_HOST,
   port: SMTP_PORT,
   secure: SMTP_SECURE,
+  requireTLS: true,
+  connectionTimeout: 30000,
+  greetingTimeout: 30000,
+  socketTimeout: 60000,
   auth: { user: SMTP_USER, pass: SMTP_PASS },
 });
 
@@ -79,8 +83,16 @@ const sendEmail = async (to, subject, html) => {
 
   try {
     logSmtpConfig();
-    // nodemailer returns an info object: { messageId, response, ... }
-    return await transporter.sendMail(mailOptions);
+    const info = await transporter.sendMail(mailOptions);
+    if (EMAIL_DEBUG) {
+      console.log("[email] SMTP send result:", {
+        messageId: info.messageId,
+        response: info.response,
+        acceptedCount: info.accepted ? info.accepted.length : 0,
+        rejectedCount: info.rejected ? info.rejected.length : 0,
+      });
+    }
+    return info;
   } catch (err) {
     if (EMAIL_DEBUG) {
       console.log('[email] sendMail failed:', {
